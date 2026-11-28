@@ -2,7 +2,9 @@
 
     venv\\Scripts\\python.exe live_app.py        ->  http://localhost:8080
 
-Env: THROTTLEID_PORT (default 8080), THROTTLEID_DATA_DIR (default ./data).
+Env: THROTTLEID_PORT (default 8080), THROTTLEID_DATA_DIR (default ./data), THROTTLEID_HOST (default
+127.0.0.1). The dashboard has no login and can launch the configured stress-tool executables, so it
+listens on this machine only; binding it to a LAN address lets anyone on that network run programs.
 """
 from __future__ import annotations
 
@@ -56,5 +58,6 @@ async def compare_runs(id_a: int, id_b: int) -> None:
 
 if __name__ in {"__main__", "__mp_main__"}:
     logging.basicConfig(level=logging.INFO)
-    ui.run(port=int(os.environ.get("THROTTLEID_PORT", "8080")), title="ThrottleID Live",
+    ui.run(host=os.environ.get("THROTTLEID_HOST", "127.0.0.1"),  # NiceGUI's default would be 0.0.0.0
+           port=int(os.environ.get("THROTTLEID_PORT", "8080")), title="ThrottleID Live",
            reload=False, show=False, dark=True)
