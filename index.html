@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A simple, elegant frontend app to compare and visualize data from two CSV files.">
+    <title>CSV Compare & Plot - Data Visualizer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-shape shape-1"></div>
+    <div class="background-shape shape-2"></div>
+    
+    <main class="container">
+        <header class="header">
+            <h1 id="main-title">CSV Compare & Plot</h1>
+            <p id="main-description">Upload two CSV files to discover common fields and visualize their values side-by-side.</p>
+        </header>
+
+        <section class="upload-section">
+            <div class="file-upload-card" id="upload-card-1">
+                <div class="upload-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+                </div>
+                <h3>Dataset 1</h3>
+                <p>Select your first CSV file</p>
+                <label for="csv-file-1" class="upload-btn">Browse File</label>
+                <input type="file" id="csv-file-1" accept=".csv" class="file-input">
+                <div id="file-1-name" class="file-name">No file selected</div>
+            </div>
+
+            <div class="file-upload-card" id="upload-card-2">
+                <div class="upload-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+                </div>
+                <h3>Dataset 2</h3>
+                <p>Select your second CSV file</p>
+                <label for="csv-file-2" class="upload-btn">Browse File</label>
+                <input type="file" id="csv-file-2" accept=".csv" class="file-input">
+                <div id="file-2-name" class="file-name">No file selected</div>
+            </div>
+        </section>
+
+        <section id="dropdown-section" class="dropdown-section hidden">
+            <div class="controls-card">
+                <label for="common-fields-select" class="select-label">Select a common field to plot:</label>
+                <div class="select-wrapper">
+                    <select id="common-fields-select" class="custom-select">
+                        <option value="" disabled selected>Choose a field...</option>
+                        <!-- Options will be populated here -->
+                    </select>
+                    <div class="select-arrow">
+                        <svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 1 6 6 11 1"></polyline></svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="chart-section" class="chart-section hidden">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h2 id="chart-title">Data Visualization</h2>
+                </div>
+                <div class="chart-container">
+                    <canvas id="plot-canvas"></canvas>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

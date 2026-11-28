@@ -1,0 +1,44 @@
+# ---- secrets / keys (none in the repo today; keep it that way) ----
+.env
+.env.*
+*.env
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+id_rsa*
+id_ed25519*
+*secret*
+*credential*
+*token*.json
+secrets/
+
+# ---- Python ----
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# ---- local data: recorded sessions, SQLite index, machine-specific config (tool paths) ----
+data/
+*.db
+*.db-journal
+*.sqlite
+
+# ---- heat-cycle burn-in logs (the script burnin/heat_cycles.py is tracked) ----
+burnin/*/
+
+# ---- logs / runtime output ----
+*.log
+*.out
+
+# ---- editor / tool / OS files ----
+.claude/settings.local.json
+.claude/launch.json
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+.DS_Store
