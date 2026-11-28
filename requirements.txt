@@ -1,0 +1,19 @@
+# ThrottleID - tested with Python 3.14 on Windows (HWiNFO shared memory, RTSS and the stress tools are Windows-only)
+#   python -m venv venv
+#   .\venv\Scripts\python.exe -m pip install -r requirements.txt
+
+# live dashboard + test suite (live_app.py, throttleid/)
+nicegui==4.0.0
+numpy==2.4.3
+pandas==2.3.3
+psutil==7.2.2
+
+# Streamlit log analysers (app.py, pages/)
+streamlit==1.55.0
+plotly==6.6.0
+
+# optional: scratch notebook (test.ipynb) and the old checker in backup/
+# matplotlib==3.10.8
+# ipympl==0.10.0
+# scikit-learn==1.8.0
+# scipy==1.17.1

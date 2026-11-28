@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-ThrottleID is a Streamlit multipage app that analyzes HWiNFO CSV telemetry logs to detect CPU/GPU throttling. There is no git repo, README, test suite, linter, or requirements file. The Python dependencies live in the local `venv/` (streamlit, pandas, numpy, plotly, scikit-learn, scipy; matplotlib/ipympl for the notebook).
+ThrottleID is a Streamlit multipage app that analyzes HWiNFO CSV telemetry logs to detect CPU/GPU throttling. Git repo: github.com/UjwalReddy267/ThrottleID (`data/` and burn-in logs stay local, see `.gitignore`). No README or linter. Dependencies: `requirements.txt` (pinned to the local `venv/`; notebook/backup extras commented out).
 
 ## Commands
 
